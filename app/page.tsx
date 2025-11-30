@@ -1,65 +1,94 @@
-import Image from "next/image";
+import React from 'react';
+import { UserPlus, SlidersHorizontal, CheckCircle } from 'lucide-react';
+import Link from 'next/link';
 
-export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+// This is the main content component for the homepage, excluding the navbar.
+const HomePage = () => {
+
+  // Data for the "How It Works" section
+  const steps = [
+    {
+      icon: UserPlus,
+      title: "Create an Account",
+      description: "Sign up or sign in to access your personalized meal plans."
+    },
+    {
+      icon: SlidersHorizontal,
+      title: "Set Your Preferences",
+      description: "Input your dietary preferences and goals to tailor your meal plans."
+    },
+    {
+      icon: CheckCircle,
+      title: "Receive Your Meal Plan",
+      description: "Get your customized meal plan delivered weekly to your account."
+    }
+  ];
+
+  // Component for a single step/feature card (using the existing green theme)
+  //@ts-ignore
+  const StepCard = ({ icon: Icon, title, description }) => (
+    <div className="flex flex-col items-center text-center p-4 rounded-xl transition-transform duration-300 hover:shadow-lg bg-white/70 border border-gray-100 backdrop-blur-sm shadow-md">
+      <div className="p-3 bg-emerald-50 text-emerald-600 rounded-full mb-3 shadow-md">
+        <Icon size={24} />
+      </div>
+      <h3 className="text-lg font-semibold text-gray-800 mb-1">{title}</h3>
+      <p className="text-sm text-gray-600">{description}</p>
     </div>
   );
-}
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans">
+      
+      {/* 1. Hero Section: Reduced vertical padding and integrated steps */}
+      <section className="py-16 sm:py-20 bg-gray-100/50"> {/* Reduced section padding */}
+        <div className="max-w-6xl mx-auto p-4 text-center">
+
+          {/* Main Banner: Reduced internal padding for compactness */}
+          <div className="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-b-4 border-emerald-600 transition-all duration-500 mb-12">
+            <div className="bg-gradient-to-r from-emerald-500 to-emerald-700 p-6 rounded-2xl shadow-xl"> {/* Reduced inner padding */}
+              <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-3 leading-tight">
+                Personalized AI Meal Plans
+              </h1>
+              <p className="text-lg text-emerald-100 mb-8 font-light">
+                Let our AI do the planning. You focus on cooking and enjoying!
+              </p>
+
+              {/* Get Started Button */}
+              <Link 
+                href="/sign-up" 
+                className="inline-flex items-center justify-center px-8 py-3 border border-transparent text-lg font-medium rounded-full shadow-xl text-white bg-white/10 hover:bg-white/20 transition duration-300 transform hover:scale-105 backdrop-blur-sm"
+              >
+                Get Started
+              </Link>
+            </div>
+          </div>
+
+          {/* Integrated How It Works Section (Now part of the first view) */}
+          <div className="mt-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">
+              How It Works
+            </h2>
+            {/* Three Feature Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {steps.map((step, index) => (
+                <StepCard 
+                  key={index} 
+                  icon={step.icon} 
+                  title={step.title} 
+                  description={step.description} 
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* 3. Simple Footer (for completeness) */}
+      <footer className="py-8 bg-gray-800 text-center">
+        <p className="text-gray-400 text-sm">© {new Date().getFullYear()} Mealplan AI. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default HomePage;
